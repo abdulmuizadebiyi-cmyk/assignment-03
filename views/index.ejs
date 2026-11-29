@@ -25,9 +25,12 @@
                 View Assignments
             </a>
 
-            <a href="/assignments/add" class="btn">
-                Add Assignment
-            </a>
+            <% if (user) { %>
+                <a href="/assignments/add" class="btn">
+                    Add Assignment
+                </a>
+            <% } %>
+
         </section>
 
         <section class="features">
@@ -61,4 +64,3 @@
 
 </body>
 </html>
-

@@ -7,7 +7,21 @@
         <ul class="nav-links">
             <li><a href="/">Home</a></li>
             <li><a href="/assignments">Assignments</a></li>
-            <li><a href="/assignments/add">Add Assignment</a></li>
+
+            <% if (user) { %>
+
+                <li><a href="/assignments/add">Add Assignment</a></li>
+                <li>Welcome, <%= user.displayName %></li>
+<li>
+    <form action="/auth/logout" method="POST">
+        <button type="submit">Logout</button>
+    </form>
+</li>
+            <% } else { %>
+
+                <li><a href="/auth/github">Login with GitHub</a></li>
+
+            <% } %>
         </ul>
     </nav>
 </header>

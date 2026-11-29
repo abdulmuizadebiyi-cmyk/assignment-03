@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,9 +18,11 @@
 
         <p>Manage and track your upcoming assignments.</p>
 
-        <a href="/assignments/add" class="btn">
-            Add Assignment
-        </a>
+        <% if (user) { %>
+            <a href="/assignments/add" class="btn">
+                Add Assignment
+            </a>
+        <% } %>
 
         <table>
             <thead>
@@ -30,7 +33,11 @@
                     <th>Due Date</th>
                     <th>Priority</th>
                     <th>Status</th>
-                    <th>Actions</th>
+
+                    <% if (user) { %>
+                        <th>Actions</th>
+                    <% } %>
+
                 </tr>
             </thead>
 
@@ -53,19 +60,24 @@
 
                         <td><%= assignment.status %></td>
 
-                        <td>
-                            <a class="btn" href="/assignments/edit/<%= assignment._id %>">
-                                Edit
-                            </a>
+                        <% if (user) { %>
 
-                            <form action="/assignments/delete/<%= assignment._id %>" method="POST">
+                            <td>
+                                <a class="btn" href="/assignments/edit/<%= assignment._id %>">
+                                    Edit
+                                </a>
 
-                                <button type="submit" onclick="return confirm('Delete this assignment?')">
-                                    Delete
-                                </button>
+                                <form action="/assignments/delete/<%= assignment._id %>" method="POST">
 
-                            </form>
-                        </td>
+                                    <button type="submit" onclick="return confirm('Delete this assignment?')">
+                                        Delete
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        <% } %>
+
                     </tr>
 
                 <% }); %>
@@ -75,7 +87,11 @@
 
         <% if (assignments.length === 0) { %>
 
-            <p>No assignments available. Add your first assignment.</p>
+            <p>No assignments available.</p>
+
+            <% if (user) { %>
+                <p>Add your first assignment.</p>
+            <% } %>
 
         <% } %>
 

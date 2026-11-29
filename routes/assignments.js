@@ -2,6 +2,15 @@ var express = require('express');
 var router = express.Router();
 var Assignment = require('../models/assignment');
 
+// Require authentication
+function ensureAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+
+  res.redirect('/');
+}
+
 // Display all assignments
 router.get('/', async function(req, res, next) {
   try {
@@ -17,14 +26,14 @@ router.get('/', async function(req, res, next) {
 });
 
 // Display add assignment form
-router.get('/add', function(req, res) {
+router.get('/add', ensureAuthenticated, function(req, res) {
   res.render('assignments/add', {
     title: 'Add Assignment'
   });
 });
 
 // Create a new assignment
-router.post('/add', async function(req, res, next) {
+router.post('/add', ensureAuthenticated, async function(req, res, next) {
   try {
     await Assignment.create({
       title: req.body.title,
@@ -42,7 +51,7 @@ router.post('/add', async function(req, res, next) {
 });
 
 // Display edit assignment form
-router.get('/edit/:id', async function(req, res, next) {
+router.get('/edit/:id', ensureAuthenticated, async function(req, res, next) {
   try {
     var assignment = await Assignment.findById(req.params.id);
 
@@ -60,7 +69,7 @@ router.get('/edit/:id', async function(req, res, next) {
 });
 
 // Update an assignment
-router.post('/edit/:id', async function(req, res, next) {
+router.post('/edit/:id', ensureAuthenticated, async function(req, res, next) {
   try {
     await Assignment.findByIdAndUpdate(req.params.id, {
       title: req.body.title,
@@ -78,7 +87,7 @@ router.post('/edit/:id', async function(req, res, next) {
 });
 
 // Delete an assignment
-router.post('/delete/:id', async function(req, res, next) {
+router.post('/delete/:id', ensureAuthenticated, async function(req, res, next) {
   try {
     await Assignment.findByIdAndDelete(req.params.id);
 
