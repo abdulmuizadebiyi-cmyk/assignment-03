@@ -16,13 +16,32 @@ router.get('/github/callback',
     res.redirect('/assignments');
   }
 );
+
+// Google login
+router.get('/google',
+  passport.authenticate('google', {
+    scope: ['profile', 'email']
+  })
+);
+
+// Google callback
+router.get('/google/callback',
+  passport.authenticate('google', {
+    failureRedirect: '/'
+  }),
+  function(req, res) {
+    res.redirect('/assignments');
+  }
+);
+
 // Logout
 router.post('/logout', function(req, res, next) {
-    req.logout(function(err) {
-        if (err) {
-            return next(err);
-        }
-        res.redirect('/');
-    });
+  req.logout(function(err) {
+    if (err) {
+      return next(err);
+    }
+    res.redirect('/');
+  });
 });
+
 module.exports = router;

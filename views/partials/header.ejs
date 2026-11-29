@@ -12,14 +12,17 @@
 
                 <li><a href="/assignments/add">Add Assignment</a></li>
                 <li>Welcome, <%= user.displayName %></li>
-<li>
-    <form action="/auth/logout" method="POST">
-        <button type="submit">Logout</button>
-    </form>
-</li>
+
+                <li>
+                    <form action="/auth/logout" method="POST">
+                        <button type="submit">Logout</button>
+                    </form>
+                </li>
+
             <% } else { %>
 
                 <li><a href="/auth/github">Login with GitHub</a></li>
+                <li><a href="/auth/google">Login with Google</a></li>
 
             <% } %>
         </ul>
